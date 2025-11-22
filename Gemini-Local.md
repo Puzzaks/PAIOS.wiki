@@ -1,5 +1,3 @@
-# Gemini Local
-
 ## What is this?
 1. **Is it official?**
     - No. The application is developed by a third-party developer. I am not affiliated (unfortunately) with Google or DeepMind.
