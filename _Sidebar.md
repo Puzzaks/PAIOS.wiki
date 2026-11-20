@@ -1,6 +1,7 @@
 ### PAIOS Wiki
 
 - [[Home|Home]]
+- [[FAQ]]
 - [[Architecture & Model Variants|Architecture-and-Model-Variants]]
 - [[Supported Devices & AICore Error Taxonomy|Supported-Devices-and-AICore-Errors]]
 - [[System Assistant Overlay & Screen Inspection|System-Assistant-Overlay]]

@@ -7,6 +7,9 @@ Welcome to the official **PAIOS (`page.puzzak.paios`)** Wiki, synced with **`v1.
 > [!NOTE]
 > **100% Offline-by-Default Privacy Guarantee**: Prompts, chats, camera captures, gallery photos, and screen inspection context stay on your device. Inference runs locally on your NPU/TPU with zero cloud LLM keys or remote model servers. Optional online extension modules (**Wikipedia**, **DuckDuckGo Instant Answer**, **Open-Meteo Weather**) are strictly opt-in and **disabled by default**.
 
+> [!TIP]
+> **New to PAIOS or troubleshooting AICore?** Start with the **[[FAQ]]** for offline privacy answers, `ErrorCode 601`/`606`/`-101` fixes, Nano `v3` vs `v4`, `inspect_screen`, and Nightly opt-in steps.
+
 ---
 
 ## `v1.8.9` Highlights
@@ -33,6 +36,7 @@ Want early access to upcoming Gemini Nano v4, M3x Mesh, and UI updates?
 
 | Guide | What You Will Find |
 | :--- | :--- |
+| [Frequently Asked Questions (FAQ)](FAQ) | Offline privacy, `601`/`606`/`-101` AICore fixes, Nano `v3` vs `v4`, `inspect_screen`, `M3x Mesh` (`PTK`, `Speech Services`), `zh-Hans`, `.md` prompts, and Nightlies |
 | [Architecture & Model Variants](Architecture-and-Model-Variants) | Flutter (`AIEngine`) + Hive `'paios_storage'` + `SharedPreferences` bridge vs native Kotlin Overlay, Nano `v3`/`v4`, `beta5` features, and reliability pipeline |
 | [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) | Verified hardware matrix (`Pixel 8/9/10`, `Galaxy S24/Z6/S25`, `Dimensity 9300+`), Developer Options setup, and `GenAiException.ErrorCode` recovery guide |
 | [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) | `PaiosVoiceInteractionService`, `MeshOverlayActivity` Mode A & Mode B, lazy `inspect_screen` (`3`-turn TTL), camera/gallery vision, and auto-archiving |
@@ -46,4 +50,4 @@ Want early access to upcoming Gemini Nano v4, M3x Mesh, and UI updates?
 
 ## Disclaimer
 
-PAIOS is an independent, third-party open-source client and is not officially affiliated with, endorsed by, or sponsored by Google. "Gemini" is a trademark of Google, LLC. Versions prior to `1.1.2` used a legacy package ID and are no longer supported (see the repository [FAQ](https://github.com/Puzzaks/PAIOS/blob/master/docs/FAQ.md)).
+PAIOS is an independent, third-party open-source client and is not officially affiliated with, endorsed by, or sponsored by Google. "Gemini" is a trademark of Google, LLC. Versions prior to `1.1.2` used a legacy package ID and are no longer supported (see the [[FAQ]]).
