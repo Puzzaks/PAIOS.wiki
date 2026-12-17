@@ -92,7 +92,7 @@ models:
 ```
 
 > [!TIP]
-> On devices running Gemini Nano v3 (e.g., Pixel 8 / Galaxy S24), use `model: gemini-nano-v3`. If connecting over Wi-Fi LAN instead of USB ADB, replace `127.0.0.1` with your phone's IPv4 address shown in **Settings -> Extensions -> Local AI Server**.
+> On devices running Gemini Nano v3 (e.g., Pixel 9 series — check `GET /v1/models` for your device's active variant), use `model: gemini-nano-v3`. If connecting over Wi-Fi LAN instead of USB ADB, replace `127.0.0.1` with your phone's IPv4 address shown in **Settings -> Extensions -> Local AI Server**.
 
 ### Quick `curl` Verification
 
