@@ -1,6 +1,9 @@
 # M3x Mesh Ecosystem & Extensions
 
-PAIOS connects to built-in tools and external sibling apps locally over **M3x Mesh** (`packages/m3x_mesh`), an on-device Android IPC layer built on `ContentProvider` endpoints (`*.mesh`) and JSON-RPC—with zero cloud relays.
+PAIOS connects to built-in tools and external sibling apps locally over **M3x Mesh** ([`m3x_mesh` on pub.dev](https://pub.dev/packages/m3x_mesh)), an on-device Android IPC layer built on `ContentProvider` endpoints (`*.mesh`) and JSON-RPC 2.0—with zero cloud relays.
+
+> [!TIP]
+> **Building your own extension?** See the **[Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions)** developer guide for Android manifest setup, [`m3x_mesh`](https://pub.dev/packages/m3x_mesh) tool registration, headless Kotlin handlers, and minimal working examples.
 
 ---
 
@@ -60,4 +63,4 @@ All online modules are **disabled by default** for strict offline privacy and re
 
 ---
 
-**Related Pages:** [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)
+**Related Pages:** [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)

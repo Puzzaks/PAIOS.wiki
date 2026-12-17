@@ -6,6 +6,8 @@
 - [[Supported Devices & AICore Error Taxonomy|Supported-Devices-and-AICore-Errors]]
 - [[System Assistant Overlay & Screen Inspection|System-Assistant-Overlay]]
 - [[M3x Mesh Ecosystem & Extensions|M3x-Mesh-and-Extensions]]
+- [[Building M3x Mesh Extensions|Building-M3x-Mesh-Extensions]]
+- [[Local AI Server & Eval Suite|Local-AI-Server-and-Eval-Suite]]
 - [[Offline Tooling & Built-in Documentation|Offline-Tooling-and-Documentation]]
 - [[Localization & Prompts|Localization-and-Prompts]]
 - [[Building from Source|Building-from-Source]]
