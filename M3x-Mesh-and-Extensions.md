@@ -3,7 +3,7 @@
 PAIOS connects to built-in tools and external sibling apps locally over **M3x Mesh** ([`m3x_mesh` on pub.dev](https://pub.dev/packages/m3x_mesh)), an on-device Android IPC layer built on `ContentProvider` endpoints (`*.mesh`) and JSON-RPC 2.0—with zero cloud relays.
 
 > [!TIP]
-> **Building your own extension?** See the **[Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions)** developer guide for Android manifest setup, [`m3x_mesh`](https://pub.dev/packages/m3x_mesh) tool registration, headless Kotlin handlers, and minimal working examples.
+> **Building your own extension or connecting Remote MCP servers?** See **[Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions)** for local Android IPC development, or **[Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff)** for connecting Streamable HTTP (`2025-03-26`) Remote MCP servers (`You.com`, `PromptQuorum`, `DeepWiki`, and custom URLs) in **Settings -> Extensions**.
 
 ---
 
@@ -34,7 +34,7 @@ PAIOS discovers installed `*.mesh` providers on the device (up to a `2`-second d
 | :--- | :--- | :--- | :--- | :--- |
 | **PTK (Puzzak's ToolKit)** | `page.puzzak.ptk` | `content://page.puzzak.ptk.mesh` | Server telemetry, Statuspage incident monitoring, TCP ping & subnet diagnostics | Available ([Play Store](https://play.google.com/store/apps/details?id=page.puzzak.ptk)) |
 | **Alerts** | `page.puzzak.alerts` | `content://page.puzzak.alerts.mesh` | Ukraine air raid alerts and map status | Available ([Play Store](https://play.google.com/store/apps/details?id=page.puzzak.alerts)) |
-| **Speech Services (TinyASR & TTS)** | `page.puzzak.speech` | `content://page.puzzak.speech.mesh` | Standalone offline STT (**Rust `TinyASR` + `Silero VAD`**) & neural TTS over `android.speech.RecognitionService` + M3x Mesh, with multi-language packs including Ukrainian & English | Planned ([Roadmap](https://github.com/Puzzaks/PAIOS/blob/dev/ROADMAP.md)) |
+| **Speech Services (TinyASR & TTS)** | `page.puzzak.speech` | `content://page.puzzak.speech.mesh` | Standalone offline STT (**Rust `TinyASR` + `Silero VAD`**) & neural TTS over `android.speech.RecognitionService` + M3x Mesh (`PaiosSpeechBridge` integrated in `v1.9.0`, gated on companion install) | Integrated (`v1.9.0+`) |
 
 ### Why Speech Services (`page.puzzak.speech`) Is a Standalone Companion APK
 Rather than bundling heavy Rust ASR runtimes, VAD models, and TTS voice packs directly inside `page.puzzak.paios`, voice input/output is architected as a dedicated M3x Mesh companion app implementing `android.speech.RecognitionService`, `TextToSpeech`, and an offline Live Voice loop over `M3xMesh`. This keeps PAIOS dependency-light and modular while enabling shared offline speech services across the Puzzak ecosystem.
@@ -58,9 +58,9 @@ All online modules are **disabled by default** for strict offline privacy and re
 | Module ID | Tool Name(s) | Provider & Notes |
 | :--- | :--- | :--- |
 | `paios.wikipedia` | `wikipedia_summary`, `wikipedia_details` | Fetches Wikipedia REST summaries and section-ranked article details (with `25s` timeout fallback and `wikipedia_details` -> `wikipedia_summary` fallback). |
-| `paios.search` | `duckduckgo_search` | Queries DuckDuckGo Instant Answer API for quick definitions and snippets (gates `wikipedia_summary` hints on `paios.wikipedia` enablement). |
+| `paios.search` | `web_search` (alias: `duckduckgo_search`) | Queries your configured **Self-Hosted SearXNG** instance (`formats: [html, json]`) with a live connection tester, URL-required toggle guard, and instant Wikipedia fallback (see [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff)). |
 | `paios.weather` | `weather_forecast` | Retrieves current weather conditions, WMO weather codes, and 2-day forecasts via **Open-Meteo**. |
 
 ---
 
-**Related Pages:** [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)
+**Related Pages:** [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff) · [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)

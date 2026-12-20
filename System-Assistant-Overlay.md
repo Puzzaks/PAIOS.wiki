@@ -68,4 +68,19 @@ Assistant sessions are never lost when you dismiss the overlay:
 
 ---
 
-**Related Pages:** [Architecture & Model Variants](Architecture-and-Model-Variants) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) · [Localization & Prompts](Localization-and-Prompts)
+## Android Floating Chat Bubbles (`BubbleMetadata`)
+
+Shipped in **`v1.10.0`**, PAIOS supports native, Play-Store-safe **Android Notification Bubbles** so you can keep an active full-featured chat floating over other apps without requiring `SYSTEM_ALERT_WINDOW` overlays.
+
+### How to Pop Out a Chat
+- Open any conversation in PAIOS and tap the **Pop Out to Bubble** icon (`Icons.picture_in_picture_alt_rounded`) in the Chat AppBar.
+- If Android Bubbles are disabled for PAIOS or system-wide, PAIOS displays a prompt with **one-tap Bubble Settings navigation** directly to Android's Bubble settings screen.
+
+### Shared-Engine Architecture & Feature Parity
+- **Native Bubble Pipeline**: Uses Android's official `ShortcutInfoCompat` + `MessagingStyle` + `BubbleMetadata` APIs (`PaiosBubbleManager.kt` + `PaiosBubbleActivity.kt`) with `excludeFromRecents` task isolation.
+- **Single Shared `FlutterEngineCache`**: Instead of spinning up a second heavy Flutter engine or a stripped-down native UI, `PaiosFlutterEngineHolder.kt` shares the cached Flutter engine to render the real **`ChatPage(isBubble: true)`** directly inside the floating bubble.
+- **Full Feature Parity**: Because the bubble renders the full `ChatPage`, it supports **Remote MCP servers**, **`@server` mention autocomplete**, live sub-agent tool pills, collapsible **Thinking blocks**, **TTS Read Aloud**, and **`"I know a guy…"` Google Gemini Cloud Handoff** seamlessly alongside the main app.
+
+---
+
+**Related Pages:** [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) · [Localization & Prompts](Localization-and-Prompts)

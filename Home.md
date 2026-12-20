@@ -1,24 +1,24 @@
 # PAIOS — Personal AI Operating System
 
-Welcome to the official **PAIOS (`page.puzzak.paios`)** Wiki, synced with **`v1.8.9+26112001`**.
+Welcome to the official **PAIOS (`page.puzzak.paios`)** Wiki, synced with **`v1.10.0+26122001`**.
 
 **PAIOS** is a 100% offline-by-default, private Android interface and system digital assistant powered locally by Google's **Gemini Nano** via **Android AICore** (`com.google.android.aicore`) and **ML Kit GenAI (`com.google.mlkit:genai-prompt:1.0.0-beta5`)**.
 
 > [!NOTE]
-> **100% Offline-by-Default Privacy Guarantee**: Prompts, chats, camera captures, gallery photos, and screen inspection context stay on your device. Inference runs locally on your NPU/TPU with zero cloud LLM keys or remote model servers. Optional online extension modules (**Wikipedia**, **DuckDuckGo Instant Answer**, **Open-Meteo Weather**) are strictly opt-in and **disabled by default**.
+> **100% Offline-by-Default Privacy Guarantee**: Prompts, chats, camera captures, gallery photos, and screen inspection context stay on your device. Inference runs locally on your NPU/TPU with zero mandatory cloud LLM keys or remote model servers. Optional online capabilities (**Remote MCP Servers**, **Self-Hosted SearXNG**, **Wikipedia**, **Open-Meteo Weather**, and user-triggered **Google Gemini Cloud Handoff**) are strictly opt-in and **disabled by default**.
 
 > [!TIP]
 > **New to PAIOS or troubleshooting AICore?** Start with the **[[FAQ]]** for offline privacy answers, `ErrorCode 601`/`606`/`-101` fixes, Nano `v3` vs `v4`, `inspect_screen`, and Nightly opt-in steps.
 
 ---
 
-## `v1.8.9` Highlights
+## `v1.10.0` Highlights
 
-- **ML Kit GenAI `1.0.0-beta5` Integration**: Native `model.warmup()`, `PromptPrefix` caching (`cacheSystemInstruction = true`, `cacheTools = true`), native multi-image `ImagePart` lists (replacing vertical bitmap stitching), `countTokens` / `getTokenLimit`, streaming `FunctionCall` capture, `topK` / `seed` sampling, non-deprecated `getAvailableFeatures()`, and verified `GenAiException.ErrorCode` classification (`BUSY (9)` vs `AICORE_INCOMPATIBLE (-101)`).
-- **Reliability & Performance Pipeline**: Token-budgeted sliding window context management, unpunctuated multi-sentence cutoff trimming, earlier-sentence stutter deduplication, elimination of artificial streaming delays and per-turn background doc HTTP fetches, and Kotlin lifecycle/SAF I/O/bitmap memory hardening.
-- **Slim System Prompt & On-Demand Self-Knowledge**: 2-sentence `system_default.md` baseline paired with offline `query_aicore_documentation` (`about_paios`, `paios_info`, `get_paios_info`) RAG retrieval.
-- **6-Language Localization (`zh-Hans` Parity)**: Full support for `en`, `uk`, `zh` (Traditional Chinese), `zh-Hans` (Simplified Chinese), `de`, and `tr` with script/region-aware auto-detection across both the Flutter app and native Kotlin Assistant Overlay.
-- **System Assistant Overlay & M3x Mesh**: Instant native Kotlin Digital Assistant sheet (`PaiosVoiceInteractionService` + `MeshOverlayActivity`) with on-demand `inspect_screen` (`3`-turn TTL), `AppLifecycleState.resumed` chat archiving, and cross-app `*.mesh` IPC.
+- **Remote MCP Servers (Streamable HTTP `2025-03-26`) & Sub-Agent Pipeline**: Connect external MCP servers via the full-screen **Add MCP Server** page (with auto-filtered `You.com`, `PromptQuorum`, and `DeepWiki` presets), backed by a 3-stage on-device sub-agent pipeline (**Orchestrator -> Tool Router -> 2-Chunk Map-Reduce Distiller**), 0ms lexical auto-routing, Material 3 `@server` mention autocomplete, 1-shot self-healing argument retry, and live status pills (`Routing…`, `Calling…`, `Retrying…`, `Distilling…`).
+- **Android Floating Chat Bubbles (`BubbleMetadata`)**: Pop out any conversation from the AppBar (`Icons.picture_in_picture_alt_rounded`) into a Play-Store-safe Android Notification Bubble powered by a single shared `FlutterEngineCache` rendering the real `ChatPage(isBubble: true)` with full MCP, `@mentions`, tool pills, thinking blocks, TTS, and Gemini handoff.
+- **Proactive `"I know a guy…"` Google Gemini Cloud Handoff (`ACTION_SEND`)**: Automatic suggestion pill on refusal, cutoff, or AICore error plus an on-demand sparkle icon under AI bubbles, packaging your prompt, up to 4 prior turns, and Nano's reply excerpt into Google Gemini (with Android Share Sheet / Web UI clipboard fallback).
+- **Self-Hosted SearXNG Web Search & Wikipedia Fallback**: Configurable self-hosted SearXNG (`formats: [html, json]`) with a live connection tester, URL-required toggle guard, and instant Wikipedia fallback.
+- **Local AI Server (`:11435`), Self-Hosted Web UI & Speech Services Companion**: OpenAI-compatible on-device HTTP server with embedded offline Flutter Web UI, OLED Ambient Lockscreen Dashboard, and `page.puzzak.speech` STT/TTS companion integration alongside ML Kit GenAI `1.0.0-beta5` and 6-language localization (`en`, `uk`, `zh`, `zh-Hans`, `de`, `tr`).
 
 ---
 
@@ -39,14 +39,15 @@ Want early access to upcoming Gemini Nano v4, M3x Mesh, and UI updates?
 | [Frequently Asked Questions (FAQ)](FAQ) | Offline privacy, `601`/`606`/`-101` AICore fixes, Nano `v3` vs `v4`, `inspect_screen`, `M3x Mesh` (`PTK`, `Speech Services`), `zh-Hans`, `.md` prompts, and Nightlies |
 | [Architecture & Model Variants](Architecture-and-Model-Variants) | Flutter (`AIEngine`) + Hive `'paios_storage'` + `SharedPreferences` bridge vs native Kotlin Overlay, Nano `v3`/`v4`, `beta5` features, and reliability pipeline |
 | [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) | Verified hardware matrix (`Pixel 8/9/10`, `Galaxy S24/Z6/S25`, `Dimensity 9300+`), Developer Options setup, and `GenAiException.ErrorCode` recovery guide |
-| [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) | `PaiosVoiceInteractionService`, `MeshOverlayActivity` Mode A & Mode B, lazy `inspect_screen` (`3`-turn TTL), camera/gallery vision, and auto-archiving |
-| [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) | Inter-app `ContentProvider` (`content://page.puzzak.paios.mesh`), PTK (`page.puzzak.ptk`), Alerts, `16s` IPC timeout, and upcoming `Speech Services` (`page.puzzak.speech`) |
+| [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) | `PaiosVoiceInteractionService`, `MeshOverlayActivity` Mode A & Mode B, lazy `inspect_screen` (`3`-turn TTL), camera/gallery vision, auto-archiving, and Android Floating Chat Bubbles (`BubbleMetadata`) |
+| [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) | Inter-app `ContentProvider` (`content://page.puzzak.paios.mesh`), PTK (`page.puzzak.ptk`), Alerts, `Speech Services` (`page.puzzak.speech`), `16s` IPC timeout, and built-in offline/online modules |
+| [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff) | Streamable HTTP (`2025-03-26`) Remote MCP servers, 3-stage on-device sub-agent pipeline, `@server` mentions, self-hosted SearXNG web search, and `"I know a guy…"` Google Gemini Cloud Handoff |
 | [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) | Developer guide for third-party M3x Mesh extensions using [`m3x_mesh`](https://pub.dev/packages/m3x_mesh), Android manifest visibility, JSON-RPC 2.0 IPC, headless handlers, and trust gating |
-| [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) | Embedded OpenAI-compatible HTTP server (`11435`), VS Code Continue pass-through vs `paios-local` agent mode, and `scripts/paios_eval_runner.py` QA benchmark suite |
+| [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) | Embedded OpenAI-compatible HTTP server (`11435`), self-hosted Flutter Web UI, OLED Ambient Lockscreen Dashboard, VS Code Continue pass-through vs `paios-local` agent mode, and `scripts/paios_eval_runner.py` |
 | [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) | 23-page Docs Explorer, 3-tier SWR sync, `query_aicore_documentation` RAG, and built-in offline/online extension modules |
 | [Localization & Prompts](Localization-and-Prompts) | 6 bundled locales, script-aware Chinese resolution, mojibake-immune `Dictionary`, slim `system_default.md`, and SAF UTF-8 `.md` prompt sync |
 | [Building from Source](Building-from-Source) | Prerequisites, `flutter pub get`, Dart & Kotlin unit test suites, and `flutter build apk --release` debug-signing fallback |
-| [Roadmap & Changelog](Roadmap-and-Changelog) | Full `v1.8.0`–`v1.8.9` release history and Phase 1–4.7 roadmap |
+| [Roadmap & Changelog](Roadmap-and-Changelog) | Full `v1.8.0`–`v1.10.0` release history and Phase 1–4.7 roadmap |
 
 ---
 
