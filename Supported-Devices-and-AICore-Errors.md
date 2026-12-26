@@ -1,6 +1,9 @@
 # Supported Devices & AICore Error Taxonomy
 
-PAIOS executes Gemini Nano locally on your device's NPU/TPU through **Android AICore** (`com.google.android.aicore`) and **ML Kit GenAI (`com.google.mlkit:genai-prompt:1.0.0-beta5`)**.
+PAIOS executes Gemini Nano locally on your device's NPU/TPU through **Android AICore** (`com.google.android.aicore`) and **ML Kit GenAI (`com.google.mlkit:genai-prompt:1.0.0` GA)**.
+
+> [!TIP]
+> **Using an ARM64 Android 13+ (`minSdk 33`) device without AI Core or with an unlocked bootloader?** Switch to PAIOS's optional **Local GGUF Engine (`llama.cpp` + Vulkan GPU)** in 1 tap—see **[Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine)**. Pixel 11 also supports experimental **Tensor G6 NPU (`GGML_G6NPU`)** offload for GGUF models without root.
 
 ---
 
@@ -20,7 +23,7 @@ PAIOS executes Gemini Nano locally on your device's NPU/TPU through **Android AI
 
 ## System Prerequisites Checklist
 
-1. **Android 14+ (`minSdk = 34`)**: With Google Play System Update (Project Mainline) dated December 2023 or newer (Android 15+ recommended).
+1. **OS Version**: PAIOS installs on **Android 13+ (`minSdk = 33`)** (supporting Local GGUF on all ARM64 Android 13+ devices). **Android AICore / Gemini Nano** requires **Android 14+ (API 34+)** with Google Play System Update (Project Mainline) dated December 2023 or newer (Android 15+ recommended).
 2. **8 GB+ RAM**: Minimum 8 GB physical RAM (12 GB+ recommended for multimodal inference without background eviction).
 3. **Locked Bootloader**: Google AICore disables on-device Gemini Nano on devices with an unlocked bootloader (typically surfacing `606 - FEATURE_NOT_FOUND`).
 4. **Android AICore Installed & Updated**: `com.google.android.aicore` active from Google Play Store ([AICore listing](https://play.google.com/store/apps/details?id=com.google.android.aicore)).
@@ -41,9 +44,9 @@ On Pixel 8 / 8a and certain development builds, Gemini Nano must be enabled manu
 
 ---
 
-## Verified `GenAiException.ErrorCode` (`beta5`) & AICore Error Taxonomy
+## Verified `GenAiException.ErrorCode` & AICore Error Taxonomy
 
-Error codes surfaced by `com.google.mlkit.genai.common.GenAiException$ErrorCode` (`genai-prompt:1.0.0-beta5`) and Android AICore (`assets/docs/genai.md.txt` & `PaiosModelHelper.kt`):
+Error codes surfaced by `com.google.mlkit.genai.common.GenAiException$ErrorCode` (`genai-prompt:1.0.0` GA) and Android AICore (`assets/docs/genai.md.txt` & `PaiosModelHelper.kt`):
 
 | Error Code | Constant | Meaning & Root Cause | Recovery / PAIOS Behavior |
 | :--- | :--- | :--- | :--- |
@@ -60,4 +63,4 @@ Error codes surfaced by `com.google.mlkit.genai.common.GenAiException$ErrorCode`
 
 ---
 
-**Related Pages:** [Architecture & Model Variants](Architecture-and-Model-Variants) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [AI-Core](AI-Core)
+**Related Pages:** [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [AI-Core](AI-Core)

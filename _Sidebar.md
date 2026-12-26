@@ -2,6 +2,7 @@
 
 - [[Home|Home]]
 - [[FAQ]]
+- [[Local GGUF & Vulkan Engine|Local-GGUF-and-Vulkan-Engine]]
 - [[Architecture & Model Variants|Architecture-and-Model-Variants]]
 - [[Supported Devices & AICore Error Taxonomy|Supported-Devices-and-AICore-Errors]]
 - [[System Assistant Overlay & Screen Inspection|System-Assistant-Overlay]]
@@ -18,8 +19,11 @@
 
 ### Quick Links
 - [PAIOS Repository](https://github.com/Puzzaks/PAIOS)
+- [Roadmap (Project #4)](https://github.com/orgs/Puzzaks/projects/4)
+- [Milestones](https://github.com/Puzzaks/PAIOS/milestones)
+- [CHANGELOG.md](https://github.com/Puzzaks/PAIOS/blob/main/CHANGELOG.md)
 - [Google Play Store](https://play.google.com/store/apps/details?id=page.puzzak.paios)
+- [GitHub Releases](https://github.com/Puzzaks/PAIOS/releases)
 - [Nightly Tester Group](https://groups.google.com/g/paios-nightlies)
 - [Play Testing Opt-In](https://play.google.com/apps/testing/page.puzzak.paios)
-- [GitHub Releases](https://github.com/Puzzaks/PAIOS/releases)
 - [Issue Tracker](https://github.com/Puzzaks/PAIOS/issues)

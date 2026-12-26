@@ -1,199 +1,183 @@
 # Frequently Asked Questions (FAQ)
 
-Everything you need to know about **PAIOS** (**Personal AI Operating System**, `page.puzzak.paios`) as of **`v1.8.9+26112001`**: 100% offline on-device Gemini Nano inference, Android AICore troubleshooting (`ErrorCode 601`/`606`/`-101`), `v3` vs `v4` model variants, System Assistant Overlay & on-demand `inspect_screen`, `M3x Mesh` extensions, localization (`zh-Hans`), custom `.md` prompts, and Nightly builds.
+Everything you need to know about **PAIOS** (**Personal AI Operating System**, `page.puzzak.paios`): Assistant Mode & screen context, 100% offline privacy, optional **Local GGUF Engine (`llama.cpp` + Vulkan GPU)**, **Google AI Core / Gemini Nano** troubleshooting (`ErrorCode 601`/`606`/`-101`), `M3x Mesh` extensions, Remote MCP, SearXNG, Cloud Handoff, storage management, and distribution channels.
 
 ## Table of Contents
 
-- [Privacy, Offline Architecture & Storage](#privacy-offline-architecture--storage)
-  - [1. How does PAIOS work 100% offline? Does it send data to external servers?](#1-how-does-paios-work-100-offline-does-it-send-data-to-external-servers)
-  - [2. Why does PAIOS refuse system/network commands (like `ping`) or arbitrary web access?](#2-why-does-paios-refuse-systemnetwork-commands-like-ping-or-arbitrary-web-access)
-  - [3. Where are my chats, overlay sessions, and settings stored?](#3-where-are-my-chats-overlay-sessions-and-settings-stored)
-- [Supported Devices, AICore Errors & Bootloaders](#supported-devices-aicore-errors--bootloaders)
-  - [4. Why does PAIOS say my device or Android AICore is unsupported?](#4-why-does-paios-say-my-device-or-android-aicore-is-unsupported)
-  - [5. Why do unlocked bootloaders and custom ROMs fail with AICore?](#5-why-do-unlocked-bootloaders-and-custom-roms-fail-with-aicore)
-  - [6. What do AICore `ErrorCode 601`, `606`, and `-101` mean, and how do I fix them?](#6-what-do-aicore-errorcode-601-606-and--101-mean-and-how-do-i-fix-them)
-- [Gemini Nano Variants (`v3` vs `v4`) & Response Behavior](#gemini-nano-variants-v3-vs-v4--response-behavior)
-  - [7. What is the difference between Gemini Nano `v3` and `v4`?](#7-what-is-the-difference-between-gemini-nano-v3-and-v4)
-  - [8. Why are answers shorter, cut off, or different from cloud LLMs?](#8-why-are-answers-shorter-cut-off-or-different-from-cloud-llms)
-- [System Assistant Overlay, `inspect_screen` & Vision](#system-assistant-overlay-inspect_screen--vision)
-  - [9. How does the System Assistant Overlay work?](#9-how-does-the-system-assistant-overlay-work)
-  - [10. How does on-demand `inspect_screen` work, and when is screen context used or ignored?](#10-how-does-on-demand-inspect_screen-work-and-when-is-screen-context-used-or-ignored)
-  - [11. How do I turn off passive screen capture or text reading?](#11-how-do-i-turn-off-passive-screen-capture-or-text-reading)
-  - [12. How do Camera and Gallery attachments work, and why does attaching a photo replace the screenshot?](#12-how-do-camera-and-gallery-attachments-work-and-why-does-attaching-a-photo-replace-the-screenshot)
-  - [13. Does the Assistant Overlay remember my attached photo on follow-up questions?](#13-does-the-assistant-overlay-remember-my-attached-photo-on-follow-up-questions)
-- [M3x Mesh Ecosystem & Extensions](#m3x-mesh-ecosystem--extensions)
-  - [14. What is M3x Mesh, and which built-in and companion extensions exist (PTK, Alerts, Speech Services)?](#14-what-is-m3x-mesh-and-which-built-in-and-companion-extensions-exist-ptk-alerts-speech-services)
-  - [15. How do I enable, disable, or inspect connected extensions?](#15-how-do-i-enable-disable-or-inspect-connected-extensions)
-- [Localization (`zh-Hans`) & Custom Markdown Prompts](#localization-zh-hans--custom-markdown-prompts)
-  - [16. Which languages are supported, and how does Simplified Chinese (`zh-Hans`) detection work?](#16-which-languages-are-supported-and-how-does-simplified-chinese-zh-hans-detection-work)
-  - [17. How do custom `.md` system prompts and SAF folder sync work?](#17-how-do-custom-md-system-prompts-and-saf-folder-sync-work)
-- [Nightly Builds, Legacy Versions & Support](#nightly-builds-legacy-versions--support)
-  - [18. How do I join PAIOS Nightly / Beta releases?](#18-how-do-i-join-paios-nightly--beta-releases)
-  - [19. Why do older versions (below `1.1.2`) fail to work or update?](#19-why-do-older-versions-below-112-fail-to-work-or-update)
-  - [20. Where can I check device compatibility or report a bug?](#20-where-can-i-check-device-compatibility-or-report-a-bug)
+- [Assistant Mode and Screen Context](#assistant-mode-and-screen-context)
+  - [1. How does Assistant Mode screen context work?](#1-how-does-assistant-mode-screen-context-work)
+  - [2. How does PAIOS decide when to ignore screen context?](#2-how-does-paios-decide-when-to-ignore-screen-context)
+  - [3. How do I turn off screen context?](#3-how-do-i-turn-off-screen-context)
+- [Privacy and On-Device Inference](#privacy-and-on-device-inference)
+  - [4. Does PAIOS send any data to external servers?](#4-does-paios-send-any-data-to-external-servers)
+  - [5. Why does PAIOS refuse system or network commands (like `ping`) and external web access?](#5-why-does-paios-refuse-system-or-network-commands-like-ping-and-external-web-access)
+  - [6. Where are my chats and settings stored, and how does multi-turn history work?](#6-where-are-my-chats-and-settings-stored-and-how-does-multi-turn-history-work)
+- [Mesh Tools, Remote MCP, SearXNG & Cloud Handoff](#mesh-tools-remote-mcp-searxng--cloud-handoff)
+  - [7. What is M3x Mesh and how do Extensions work?](#7-what-is-m3x-mesh-and-how-do-extensions-work)
+  - [8. How do I enable, disable, or inspect connected extensions?](#8-how-do-i-enable-disable-or-inspect-connected-extensions)
+- [Camera and Image Attachments](#camera-and-image-attachments)
+  - [9. How do Camera and Gallery attachments work in the Assistant overlay?](#9-how-do-camera-and-gallery-attachments-work-in-the-assistant-overlay)
+  - [10. Why does attaching a photo replace the background screen capture?](#10-why-does-attaching-a-photo-replace-the-background-screen-capture)
+  - [11. Does the Assistant overlay remember my attached photo on follow-up questions?](#11-does-the-assistant-overlay-remember-my-attached-photo-on-follow-up-questions)
+- [Troubleshooting, AICore Errors & Known Limits](#troubleshooting-aicore-errors--known-limits)
+  - [12. Why does PAIOS say my device or AI Core is unsupported?](#12-why-does-paios-say-my-device-or-ai-core-is-unsupported)
+  - [13. What do AICore `ErrorCode 601`, `606`, and `-101` mean, and how do I fix them?](#13-what-do-aicore-errorcode-601-606-and--101-mean-and-how-do-i-fix-them)
+  - [14. What is the difference between Gemini Nano `v3` and `v4`, and why are answers shorter than cloud LLMs?](#14-what-is-the-difference-between-gemini-nano-v3-and-v4-and-why-are-answers-shorter-than-cloud-llms)
+  - [15. Why do older versions (below `1.1.2`) fail to work or update?](#15-why-do-older-versions-below-112-fail-to-work-or-update)
+  - [16. Where can I download PAIOS, join testing, or report a bug?](#16-where-can-i-download-paios-join-testing-or-report-a-bug)
+- [Local GGUF Models, Vulkan GPU, Storage & Local Server](#local-gguf-models-vulkan-gpu-storage--local-server)
+  - [17. How does the optional Local GGUF Engine (`llama.cpp`) work, and what models/hardware are supported?](#17-how-does-the-optional-local-gguf-engine-llamacpp-work-and-what-modelshardware-are-supported)
+  - [18. How do I manage GGUF model storage and cache space?](#18-how-do-i-manage-gguf-model-storage-and-cache-space)
+  - [19. Can the Local AI Server (`:11435`) serve GGUF models in the background, and how is it secured?](#19-can-the-local-ai-server-11435-serve-gguf-models-in-the-background-and-how-is-it-secured)
 
 ---
 
-## Privacy, Offline Architecture & Storage
+## Assistant Mode and Screen Context
 
-### 1. How does PAIOS work 100% offline? Does it send data to external servers?
-PAIOS runs inference **100% locally on your phone's NPU/TPU** via **Android AICore** (`com.google.android.aicore`) and Google's **ML Kit GenAI Prompt API (`com.google.mlkit:genai-prompt:1.0.0-beta5`)**. No prompt text, chat history, camera photo, gallery image, or screen context is ever sent to cloud LLM APIs, and PAIOS requires zero API keys.
+### 1. How does Assistant Mode screen context work?
+When PAIOS is set as Android's **Default digital assistant app**, summoning the native Kotlin Assistant Overlay (`MeshOverlayActivity`) allows Android to provide passive screen context from what is behind the sheet:
+- **Screen capture (`Use screenshot`)**: A snapshot of the visible screen (trimmed of status bar, navigation bar, and display cutout insets; gated on Android's `assist_screenshot_enabled` setting).
+- **On-screen text (`AssistStructure`)**: Structured text extracted from the foreground app's UI hierarchy (gated on Android's `assist_structure_enabled` setting).
 
-The only optional network activity in PAIOS is strictly non-conversational or opt-in:
-- **Opt-in online extension modules** (**Wikipedia** `paios.wikipedia`, **DuckDuckGo Instant Answer** `paios.search`, and **Open-Meteo Weather** `paios.weather`) are **disabled by default** in **Settings -> Extensions**.
-- **Translation & Documentation SWR sync**: Fetches updated translation JSONs or Google `.md.txt` documentation pages when refreshed (with bundled offline fallbacks and captive-portal protection).
-- **Optional anonymous analytics/crash reporting**, if enabled.
+PAIOS buffers this silently for up to **3 turns (`SCREEN_CONTEXT_TTL_TURNS = 3`)** without cluttering the overlay. When you open the Assistant overlay directly inside PAIOS itself, passive screen capture is skipped automatically unless you attach an image. Everything stays **100% on-device**.
 
-### 2. Why does PAIOS refuse system/network commands (like `ping`) or arbitrary web access?
-Because PAIOS is designed around a **strict on-device sandbox**:
-- **No arbitrary web browsing**: Gemini Nano executes locally inside AICore and cannot open URLs or fetch live pages on its own.
-- **No shell execution**: PAIOS cannot spawn terminal commands or access arbitrary OS internals.
-- **Explicit M3x Mesh tools only**: Actions and live data run strictly through registered **M3x Mesh** tools (for example, **PTK** `page.puzzak.ptk` exposes TCP ping and Statuspage diagnostics, while opt-in built-in modules handle Wikipedia/DuckDuckGo/Open-Meteo). If a requested tool is missing or disabled, PAIOS refuses honestly rather than fabricating output.
+### 2. How does PAIOS decide when to ignore screen context?
+PAIOS uses **lazy on-demand `inspect_screen`** rather than force-attaching screenshots to every prompt:
+- **Used** only when you explicitly ask about what is visible on your screen or inside the open app (e.g., *"Summarize this page"* or *"What does this error mean?"*), prompting the model to invoke `inspect_screen`.
+- **Ignored** for unrelated prompts—including general knowledge questions, **M3x Mesh** tool queries (such as Alerts, Battery, or PTK StatusPages), unsupported commands, or questions about a photo you attached—so whatever was open behind the overlay never hijacks your answer. After 3 turns (or on photo attachment/reset), the buffered bitmap is recycled and dropped.
 
-### 3. Where are my chats, overlay sessions, and settings stored?
-Conversations, personas, preferences, and cached resources are stored locally inside the app sandbox using **Hive** (`'paios_storage'`) and Android **`SharedPreferences`** (`page.puzzak.paios`).
+### 3. How do I turn off screen context?
+If you prefer zero passive screen capture or text reading while still using the Assistant overlay:
 
-Sessions started in the native Kotlin **System Assistant Overlay** (`MeshOverlayActivity`) are automatically queued into `flutter.pending_assistant_chats` on dismissal and drained into your main Hive chat history both on cold boot and immediately on foreground resume (`AppLifecycleState.resumed` in `v1.8.9`). See the [Security Policy](https://github.com/Puzzaks/PAIOS/blob/master/SECURITY.md) for local security guidance.
+1. Open Android **Settings**.
+2. Go to **Apps -> Default apps -> Digital assistant app**.
+3. Open the assistant settings (tap the **gear icon** or **Digital assistant app**, depending on your device) and toggle off **Use screenshot** and/or **Use text from screen** (`AssistStructure`).
+
+Once disabled, Android stops sending screen captures and UI text to PAIOS. You can still attach images manually anytime using the **Gallery** or **Camera** buttons in the overlay.
 
 ---
 
-## Supported Devices, AICore Errors & Bootloaders
+## Privacy and On-Device Inference
 
-### 4. Why does PAIOS say my device or Android AICore is unsupported?
-PAIOS is a client for **Android AICore / ML Kit GenAI (`Gemini Nano`)**, so Google controls hardware and firmware eligibility. Check the [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) guide for the full matrix, and verify these prerequisites:
-1. **Supported Hardware**: Pixel 8/9/10 (note: Pixel `a`-series such as 9a/10a are restricted by Google unless Google enables them), Samsung Galaxy S24/Z6/S25/S26+, or supported Snapdragon 8 Gen 3/Elite / Dimensity 9300+ flagships.
-2. **Android 14+ (`minSdk = 34`)** with Google Play Services and **Android AICore** (`com.google.android.aicore`) installed and updated from Google Play.
-3. **8 GB+ RAM** (12 GB+ recommended for multimodal tasks) and **2.5–3.5 GB free internal storage** for model weights.
-4. **Pixel 8 / 8a Developer Options**: On some devices (especially Pixel 8/8a), open **Settings -> System -> Developer options -> AICore Settings** and enable **Enable on-device Gemini Nano** and **Enable Aicore Persistent Mode**.
+### 4. Does PAIOS send any data to external servers?
+Core AI inference is **100% offline and on-device** through **Google AI Core** (`Gemini Nano` via **ML Kit GenAI `com.google.mlkit:genai-prompt:1.0.0`** GA, default) or the optional local **GGUF engine (`llama.cpp`)**. No prompt text, screenshot, camera photo, or conversation history is sent to cloud AI servers during local inference.
 
-### 5. Why do unlocked bootloaders and custom ROMs fail with AICore?
-Google AICore enforces **device attestation and Play Integrity** before provisioning or running Gemini Nano:
-- **Unlocked bootloader**: AICore intentionally disables on-device Gemini Nano model downloads and Prompt API access on devices with an unlocked bootloader (usually surfacing `ErrorCode 606 - FEATURE_NOT_FOUND`).
-- **Custom ROMs / Non-GMS builds**: ROMs without certified Google Play Services and OEM AICore feature provisioning cannot bind to or download Gemini Nano weights.
+All network features in PAIOS are **strictly opt-in or user-initiated and OFF by default** until you explicitly enable or trigger them:
+- **HuggingFace GGUF & NPU kernel downloads (`huggingface.co`)**: Strictly user-initiated when you browse the built-in **Search HuggingFace** explorer, download a curated or custom `.gguf` model, or fetch on-demand `Tensor_G6-NPU-kernels` on Pixel 11. No chat content is ever sent to HuggingFace, and optional read-only HF tokens for gated repos are stored in encrypted local storage (excluded from Android Cloud Backup).
+- **Opt-in online extensions**: **Wikipedia**, **self-hosted SearXNG Web Search**, and **Open-Meteo Weather** (`Settings -> Extensions`).
+- **Remote MCP servers**: Only contacted when you manually add and enable an external Streamable HTTP (`2025-03-26`) MCP server (`Settings -> Extensions`).
+- **Local AI Server (`:11435`)**: Binds to `127.0.0.1` (device-only) by default; LAN exposure (`0.0.0.0`) is opt-in and protected by **Bearer Token authentication** and **loopback / same-origin CORS**.
+- **Google Gemini Cloud Handoff**: Only packages and shares context when you explicitly tap `"I know a guy… Ask Google Gemini"` or the sparkle handoff icon.
+- **Opt-in online resource sync**: Fetching updated translations, prompts, or remote documentation/onboarding slides (bundled offline fallbacks are always included; online sync is off by default).
+- **Opt-in telemetry**: Firebase Analytics, Crashlytics, and Remote Config are **OFF by default** and controlled by the user (and omitted entirely in `-PnoFirebase=true` / F-Droid builds).
 
-PAIOS cannot bypass Google's AICore hardware/bootloader attestation checks.
+### 5. Why does PAIOS refuse system or network commands (like `ping`) and external web access?
+By default, PAIOS operates in a **100% offline, sandboxed on-device privacy architecture**:
+- **No automatic internet access**: On-device models cannot browse the web or reach external servers on their own. Live web/API lookups only occur if you explicitly enable an opt-in online extension (Wikipedia, self-hosted SearXNG, Weather) or add a Remote MCP server.
+- **No shell or OS command execution**: PAIOS cannot run terminal/network utilities like `ping` or access arbitrary system internals.
+- **Explicit tool boundaries**: Live actions and device/app integrations only run through enabled **M3x Mesh** extensions (such as PTK, Alerts, or Speech Services), enabled built-in/opt-in modules, or configured Remote MCP servers (`Settings -> Extensions`).
 
-### 6. What do AICore `ErrorCode 601`, `606`, and `-101` mean, and how do I fix them?
+When a request requires an unsupported OS command, external access you haven't enabled, or a tool that isn't installed, PAIOS refuses honestly rather than fabricating output.
+
+### 6. Where are my chats and settings stored, and how does multi-turn history work?
+- **Local app-private storage**: Multi-turn conversations, personas, prompts, downloaded GGUF models, NPU kernel packs, and preferences are stored locally in app-private **Hive** (`'paios_storage'`), `SharedPreferences`, and internal app directories under Android's app data sandbox (`/data/data/page.puzzak.paios/`). Overlay sessions are queued in `pending_assistant_chats` and drained into Hive on cold boot and foreground resume. You can inspect and clean up storage anytime in **Settings -> Storage**.
+- **Backup & Secret Isolation**: Android Cloud Backup is **disabled by default** and toggleable by the user, while MCP secrets, OAuth tokens, and optional HuggingFace read-only tokens are always stored in encrypted local storage and excluded from backups via `PaiosBackupAgent` and `data_extraction_rules.xml` (see [SECURITY.md](https://github.com/Puzzaks/PAIOS/blob/main/SECURITY.md)).
+- **Multi-turn conversational history**: Previous turns in the active chat are kept locally and fed back to the active on-device model using a token-budgeted sliding window so follow-up questions preserve context without overflowing the model's context limit. Starting a new chat or archiving clears the active turn window.
+
+---
+
+## Mesh Tools, Remote MCP, SearXNG & Cloud Handoff
+
+### 7. What is M3x Mesh and how do Extensions work?
+**M3x Mesh** (`m3x_mesh`) is an on-device Android IPC layer (`ContentProvider`-based `*.mesh` endpoints) that lets PAIOS discover and call tools exposed by compatible apps locally—with zero cloud relays:
+- **PAIOS built-in offline modules (ON by default)**: Battery status (`paios.device`), offline/SWR AI Core & PAIOS documentation search (`paios.docs` / `query_aicore_documentation`), and overlay `inspect_screen`.
+- **PAIOS built-in online modules (OFF by default)**: Wikipedia (`paios.wikipedia`), **Self-Hosted SearXNG Web Search** (`paios.search`, with Wikipedia fallback), and Open-Meteo Weather (`paios.weather`).
+- **Companion M3x Mesh apps**: **PTK (Puzzak's ToolKit)** (`page.puzzak.ptk`), **Alerts** (`page.puzzak.alerts`), and **Speech Services** (`page.puzzak.speech`, offline `TinyASR` + `TTS`).
+- **Remote MCP & Cloud Handoff (Opt-in)**: Connect external Streamable HTTP (`2025-03-26`) MCP servers (`@server` mentions, 3-stage sub-agent pipeline) or escalate complex prompts to Google Gemini via `"I know a guy…"` handoff. See [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff).
+
+PAIOS supports multi-turn tool chaining (up to **6 chained tool calls** per turn) and suppresses raw JSON flicker with live status pills.
+
+### 8. How do I enable, disable, or inspect connected extensions?
+Open **Settings -> Extensions** inside PAIOS:
+- **First-party extensions** (`page.puzzak.*`, `com.puzzak.*`) are enabled by default.
+- **Third-party extensions** are disabled by default unless you enable them individually or turn on the **"Allow all new extensions"** master switch.
+- Tap any connected extension to open its **schema inspector** and view its package ID, live status, exposed tools, and parameter schemas. Disabled extensions are excluded from prompts and blocked at execution time.
+
+---
+
+## Camera and Image Attachments
+
+### 9. How do Camera and Gallery attachments work in the Assistant overlay?
+In the Assistant overlay input bar, you can attach visuals using:
+- **Gallery**: Pick one or more existing images from your device.
+- **Camera (`Take Photo`)**: Launch Android's system camera (`ACTION_IMAGE_CAPTURE`) via a secure `FileProvider` cache file—without requiring PAIOS itself to hold the `CAMERA` runtime permission. Captured images are automatically EXIF-orientation corrected and temporary cache files are cleaned up after processing.
+
+### 10. Why does attaching a photo replace the background screen capture?
+When you pick an image from **Gallery** or take one with **Camera** inside the Assistant sheet, PAIOS automatically drops the passive background screenshot (and clears prior visual turn memory).
+
+Multiple attached images are passed natively as an **ML Kit `ImagePart` list** (`com.google.mlkit:genai-prompt:1.0.0`, with optional `768px` fast NPU downsampling and explicit `.recycle()` cleanup—not vertical bitmap stitching). Even with native multi-image `ImagePart` support, keeping an unrelated background screenshot would still consume **Gemini Nano's** shared vision token and resolution budget, so dropping the passive screenshot guarantees **100% of the vision budget** is dedicated to your photo.
+
+### 11. Does the Assistant overlay remember my attached photo on follow-up questions?
+Yes. Within an active Assistant overlay session, PAIOS summarizes your visual turn in the background after the initial reply so text-only follow-up questions retain context about your photo without re-encoding raw bitmaps on every turn. Closing or resetting the overlay session, removing the attachment, or attaching a new photo clears the previous visual memory.
+
+---
+
+## Troubleshooting, AICore Errors & Known Limits
+
+### 12. Why does PAIOS say my device or AI Core is unsupported?
+PAIOS supports **Android 13+ (`minSdk = 33`)** overall, with two distinct backend requirements:
+- **Google AI Core / Gemini Nano (Default)**: Requires **Android 14+ (API 34+)** on Google's [supported devices list](https://developers.google.com/ml-kit/genai#prompt-device), Google Play Services + **Android AICore** (`com.google.android.aicore`) up to date, **8 GB+ RAM**, **2.5–3.5 GB free storage**, and a **locked bootloader** with valid Play Integrity attestation. Unlocked bootloaders and non-GMS custom ROMs typically cause AI Core to report the model as unavailable (`ErrorCode 606`).
+- **No AI Core or Unlocked Bootloader? Use Local GGUF**: You can switch with 1 tap in the Model Selector popup to PAIOS's optional **Local GGUF Engine (`llama.cpp`)**, which works on **any ARM64 Android 13+ (`minSdk 33`)** device—no AI Core or locked bootloader required.
+
+### 13. What do AICore `ErrorCode 601`, `606`, and `-101` mean, and how do I fix them?
 | Error Code | Constant | Cause | How to Fix |
 | :--- | :--- | :--- | :--- |
 | **`601`** | `BINDING_FAILURE` (`4-CONNECTION_ERROR`) | Failed to bind to the Android AICore system service (common right after phone setup or an AICore update). | Update **Android AICore** on Google Play, reboot your device, or reinstall PAIOS. |
-| **`606`** | `FEATURE_NOT_FOUND` (`3-PREPARATION_ERROR`) | AICore stub is present, but Google Play / OEM firmware has not provisioned the Gemini Nano feature catalog yet (also appears on unlocked bootloaders and some Xiaomi/Poco firmwares). | Since `v1.8.8`, PAIOS shows a dedicated **OEM provisioning diagnostic card** in Setup and Model Settings. Keep internet connected, update AICore + Play System Update, and reboot. |
-| **`-101`** | `AICORE_INCOMPATIBLE` | AICore APK is missing or too old for ML Kit GenAI `1.0.0-beta5` (note: runtime hardware busy is `ErrorCode.BUSY = 9`, which PAIOS auto-retries). | Install or update **Android AICore** (`com.google.android.aicore`) from the Play Store. |
+| **`606`** | `FEATURE_NOT_FOUND` (`3-PREPARATION_ERROR`) | AICore stub is present, but Google Play / OEM firmware has not provisioned the Gemini Nano feature catalog yet (also appears on unlocked bootloaders and some Xiaomi/Poco firmwares). | PAIOS shows a dedicated **OEM provisioning diagnostic card** in Setup and Model Settings. Keep internet connected, update AICore + Play System Update, and reboot—or switch to **Local GGUF**. |
+| **`-101`** | `AICORE_INCOMPATIBLE` | AICore APK is missing or too old for ML Kit GenAI `1.0.0` GA (note: runtime hardware busy is `ErrorCode.BUSY = 9`, which PAIOS auto-retries). | Install or update **Android AICore** (`com.google.android.aicore`) from the Play Store. |
 
-For the full table (`9`, `12`, `4`/`11`, `27`, `30`, `8`/`16`, `1-DOWNLOAD_ERROR`), see [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors).
+For the full error table (`9`, `12`, `4`/`11`, `27`, `30`, `8`/`16`, `1-DOWNLOAD_ERROR`), see [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors).
 
----
+### 14. What is the difference between Gemini Nano `v3` and `v4`, and why are answers shorter than cloud LLMs?
+Gemini Nano is a compact on-device model tuned for mobile NPU memory, latency, and battery:
+- **Nano `v3` (`Stable`) vs `v4` (`Preview / Beta`)**: `v3` provides a `4,096`-token window, while `v4` expands up to `8,192` tokens with native **Thinking Mode** (`thoughtProcess`) and native `<ctrl42>` / `FunctionCall` tool calling.
+- **Output token cap (AI Core)**: Google AI Core enforces a per-generation `maxOutputTokens` ceiling of **1–256 tokens** (`Settings -> Model parameters -> Max response tokens`). PAIOS bridges cutoffs automatically with tail-bounded `[CONTINUATION]` turns—or you can switch to a local **GGUF** model, which supports context windows up to **65K tokens (`2K–65K`)** without AI Core's 256-token output cap.
+- **Safety filters**: Profanity or sensitive content can trigger AI Core's built-in safety filters (`4`/`11`).
 
-## Gemini Nano Variants (`v3` vs `v4`) & Response Behavior
+### 15. Why do older versions (below `1.1.2`) fail to work or update?
+Starting with `1.1.2`, PAIOS moved from the legacy `page.puzzak.geminilocal` package ID to **`page.puzzak.paios`**. Versions older than `1.1.2` are deprecated and no longer supported. Install the latest release from any official channel below.
 
-### 7. What is the difference between Gemini Nano `v3` and `v4`?
-PAIOS lets you switch channels and download supported variants in parallel via the header `"nano-v3"`/`"nano-v4"` chip or **Settings -> Model** (see [Architecture & Model Variants](Architecture-and-Model-Variants)):
-
-| Aspect | Gemini Nano `v3` (`Stable`) | Gemini Nano `v4` (`Preview / Beta`) |
-| :--- | :--- | :--- |
-| **Internal Variants** | `gemini-nano-v3` (`stable/full`, `stable/fast`) | `gemini-nano-v4-full`, `gemini-nano-v4-fast` |
-| **Context Window** | `4,096` tokens | Up to `8,192` tokens |
-| **Thinking Mode** | Not supported | Native **`thoughtProcess`** collapsible reasoning blocks |
-| **Tool Calling** | JSON / Prompt-guided tool calls | Native `<ctrl42>call:...` & `FunctionCall` streaming capture |
-| **Acceleration & Stability** | Production NPU/TPU acceleration on supported devices | Preview/Beta in AICore; on some devices `v4` may run experimentally (or CPU-bound) depending on AICore beta rollout |
-
-Since **`v1.8.9`**, both variants benefit from ML Kit `1.0.0-beta5` **`model.warmup()`**, **`PromptPrefix`** KV-caching, native multi-image **`ImagePart`** lists, and **`countTokens` / `getTokenLimit`** telemetry.
-
-### 8. Why are answers shorter, cut off, or different from cloud LLMs?
-Gemini Nano is a compact local model tuned for mobile NPU memory, latency, and battery—not a massive server-side model:
-- **256-token output ceiling & 25s watchdog**: Google AI Core caps each single generation call at **1–256 tokens** (`Settings -> Model parameters -> Max response tokens`). PAIOS automatically bridges cutoffs with **tail-bounded `[CONTINUATION]` turns** (`maxProseContinuations = 3`, up to `10` for open code blocks), overlap/stutter loop deduplication, and `trimTrailingIncompleteSentence` cleanup.
-- **Safety filters**: Profanity or sensitive content can trigger AICore safety errors (`4` / `11`). PAIOS automatically applies `[POLICY FALLBACK RETRY]` sanitization or surfaces a clean error state instead of stalling.
-- **Context budget**: Long chat histories are pruned dynamically via PAIOS's token-budgeted sliding window (`historyBudget`) to avoid `REQUEST_TOO_LARGE (12)`.
+### 16. Where can I download PAIOS, join testing, or report a bug?
+- **Distribution Channels**:
+  - [Google Play Store](https://play.google.com/store/apps/details?id=page.puzzak.paios)
+  - [GitHub Releases](https://github.com/Puzzaks/PAIOS/releases/latest) (signed APKs & nightlies)
+  - **F-Droid** & **Obtainium** (track GitHub Releases directly)
+  - **Telegram Testing** & **Google Play Testing**: Join the [PAIOS Nightlies Google Group](https://groups.google.com/g/paios-nightlies) and opt in via [Google Play Testing](https://play.google.com/apps/testing/page.puzzak.paios).
+- **Bug Reports & Compatibility**: Check [Issue #15 — Compatibility thread](https://github.com/Puzzaks/PAIOS/issues/15), see our [Support Guide](https://github.com/Puzzaks/PAIOS/blob/main/.github/SUPPORT.md), or open an issue at [Puzzaks/PAIOS Issues](https://github.com/Puzzaks/PAIOS/issues) with your **device model**, **Android version**, **PAIOS version**, **active backend/model** (Gemini Nano or local GGUF), and **bootloader / AI Core status**.
 
 ---
 
-## System Assistant Overlay, `inspect_screen` & Vision
+## Local GGUF Models, Vulkan GPU, Storage & Local Server
 
-### 9. How does the System Assistant Overlay work?
-When you set PAIOS as Android's **Default digital assistant app**, `PaiosVoiceInteractionService` launches **`MeshOverlayActivity`**—a native Kotlin Material 3 Expressive bottom sheet running in a separate task (`page.puzzak.paios.overlay`) without initializing the Flutter engine. This gives near-instant launch speed over any app, full tool-calling & Markdown support, Thinking Mode display, and a **Open in Full App** handoff button. See [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay).
+### 17. How does the optional Local GGUF Engine (`llama.cpp`) work, and what models/hardware are supported?
+You can switch with **1 tap** in the Model Selector popup to PAIOS's optional **Local GGUF Engine** (`libpaios_llama.so`, see [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine)):
+- **Hardware & Compute Backends**:
+  - **ARM64 `+dotprod +i8mm` CPU** (default, silky-smooth) on all **ARM64 Android 13+ (`minSdk 33`)** devices.
+  - **Opt-in Vulkan GPU (`GGML_VULKAN`)** with configurable **GPU Layer Offload (`25%–100%`)** and **`n_batch = 128` SurfaceFlinger yield guard** for smooth UI compositing.
+  - **Experimental Tensor G6 NPU (`GGML_G6NPU`)** hardware offload on Pixel 11 via `pixel-tensor-npu` and on-demand `Tensor_G6-NPU-kernels` (no root required).
+- **Model Architectures & Tuning**: Runs **Qwen**, **Gemma**, **Llama**, **LFM2.5 MoE**, and **RWKV-6 / RWKV-7** linear-attention models natively, with **Context Windows (`2K–65K`)**, **KV Cache Quantization (`F16`, `Q8_0`, `Q4_0`)**, configurable **CPU Threads**, and live token count, TTFT, and `tok/s` stats.
+- **Getting Models**: Pick curated 1-tap presets, browse the built-in **HuggingFace GGUF Explorer** (quantization filters including `Q4_K_S`, exact file sizes, live RAM-fit badges, free-space pre-check, optional encrypted read-only HF token), download via the **Parallel HTTP `Range` Downloader** (pause/resume + Foreground Service), or import a local `.gguf` file via Android SAF.
 
-### 10. How does on-demand `inspect_screen` work, and when is screen context used or ignored?
-Earlier assistant builds injected screenshots on every turn, causing unrelated questions to misread background apps and burn vision tokens. Since `v1.8.5`–`v1.8.9`, PAIOS uses **lazy on-demand `inspect_screen`**:
-1. **Silent 3-turn buffer (`SCREEN_CONTEXT_TTL_TURNS = 3`)**: When summoned over another app (skipped automatically when opened inside PAIOS itself), the overlay trims system bars/cutouts and holds the screenshot + filtered `AssistStructure` privately for up to **3 turns**.
-2. **Never force-injected**: The screenshot is **not** attached to general prompts. Instead, Gemini Nano only sees the `inspect_screen` tool definition.
-3. **Used only when asked**: If you ask about your screen (*"Summarize this page"*, *"Explain this error"*), Gemini Nano invokes `inspect_screen`.
-4. **Auto-discarded**: Unrelated prompts, M3x Mesh tool queries, or photo attachments ignore the screen buffer, and after 3 turns (or on image attachment/reset) the screenshot bitmap is recycled and dropped.
+### 18. How do I manage GGUF model storage and cache space?
+Open **Settings -> Storage** for a visual breakdown of space used by **GGUF Models**, **NPU Kernels & Pack Cache**, **Chat History**, **Chat Photos**, and **Free Space**, along with 1-tap cleanup actions to reclaim space safely.
 
-### 11. How do I turn off passive screen capture or text reading?
-To disable screen capture and UI hierarchy access system-wide:
-1. Open Android **Settings -> Apps -> Default apps -> Digital assistant app**.
-2. Tap the **gear icon** (or **Digital assistant app** details, depending on your OEM).
-3. Toggle off **Use screenshot** and/or **Use text from screen** (`AssistStructure`).
-
-You can still attach images manually anytime via **Gallery** or **Camera** inside the overlay.
-
-### 12. How do Camera and Gallery attachments work, and why does attaching a photo replace the screenshot?
-- **Camera (`Take Photo`)**: Uses Android's `ACTION_IMAGE_CAPTURE` with a secure `FileProvider` cache URI, so PAIOS does **not** need the runtime `CAMERA` permission. Captures are EXIF-orientation corrected and temporary cache files are cleaned up.
-- **Gallery & Multi-Image (`beta5`)**: In `v1.8.9`, multiple attached images are passed natively as `ImagePart` entries (instead of vertical bitmap stitching), with optional `768px` fast NPU downsampling and explicit `.recycle()` memory cleanup.
-- **Replacing passive screenshots**: Attaching a photo from Camera or Gallery immediately drops any buffered background screenshot and clears prior visual memory so **100%** of Gemini Nano's vision resolution budget is dedicated to your photo.
-
-### 13. Does the Assistant Overlay remember my attached photo on follow-up questions?
-Yes. Within an active Assistant Overlay session, PAIOS summarizes the visual turn in the background after the initial reply so text-only follow-up questions retain context about your photo without re-encoding raw bitmaps on every turn. Resetting/closing the overlay, removing the attachment, or attaching a new image clears that visual memory.
+### 19. Can the Local AI Server (`:11435`) serve GGUF models in the background, and how is it secured?
+Yes. When the OpenAI-compatible Local AI Server (`:11435`) is running:
+- `GET /v1/models` exposes your installed and active GGUF models with **`owned_by: paios-llama-cpp`** alongside Gemini Nano.
+- `POST /v1/chat/completions` and `POST /v1/completions` route requests by the specified `model` ID (auto-loading the requested GGUF model on demand).
+- **Background Execution**: Requests targeting a local GGUF model **bypass Android AI Core's foreground-only restriction**, enabling true background inference without waking the screen.
+- **Security**: Binds to `127.0.0.1` by default (LAN `0.0.0.0` is opt-in with an explicit warning) and is protected by **Bearer Token authentication** (`Authorization: Bearer <token>`) and **loopback / same-origin CORS** restrictions.
 
 ---
 
-## M3x Mesh Ecosystem & Extensions
-
-### 14. What is M3x Mesh, and which built-in and companion extensions exist (PTK, Alerts, Speech Services)?
-**M3x Mesh** (`packages/m3x_mesh`) is PAIOS's on-device Android IPC protocol (`ContentProvider` authorities matching `*.mesh`, `16s` execution timeout, up to **6 chained tool turns** per prompt) with zero cloud relays. See [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions).
-
-- **Built-in Offline Modules (Enabled by default)**:
-  - `paios.docs` (`query_aicore_documentation` / `about_paios`): Offline/SWR search over all 23 bundled ML Kit GenAI & PAIOS self-knowledge docs.
-  - `paios.device` (`get_battery_status`): Live battery level & charging state.
-  - Overlay `inspect_screen`: Lazy 3-turn screen + `AssistStructure` inspection.
-- **Built-in Online Modules (Opt-in, Disabled by default)**:
-  - `paios.wikipedia` (`wikipedia_summary`, `wikipedia_details`), `paios.search` (`duckduckgo_search`), and `paios.weather` (`weather_forecast` via Open-Meteo).
-- **Compatible & Planned Companion Apps**:
-  - **PTK (Puzzak's ToolKit)** (`page.puzzak.ptk`): Server telemetry, Statuspage incident monitoring, and TCP ping diagnostics.
-  - **Alerts** (`page.puzzak.alerts`): Ukraine air raid alerts and map status.
-  - **Speech Services (`TinyASR` & TTS)** (`page.puzzak.speech`, *planned*): A dedicated standalone companion APK delivering offline Rust `TinyASR` + `Silero VAD` speech-to-text and neural TTS over `android.speech.RecognitionService` and `M3x Mesh`—keeping heavy native ASR runtimes out of `page.puzzak.paios`.
-
-### 15. How do I enable, disable, or inspect connected extensions?
-Open **Settings -> Extensions**:
-- **First-party Puzzak extensions** (`page.puzzak.*`, `com.puzzak.*`) are enabled by default.
-- **Third-party extensions** are disabled by default until you toggle them individually or enable **"Allow all new extensions"**.
-- Tap any extension to open the **schema inspector** and inspect its package ID, live status, exposed tools, and parameter schemas. Disabled extensions are excluded from both system prompts and tool execution.
-
----
-
-## Localization (`zh-Hans`) & Custom Markdown Prompts
-
-### 16. Which languages are supported, and how does Simplified Chinese (`zh-Hans`) detection work?
-PAIOS supports **6 languages** across both the Flutter app and native Kotlin Assistant Overlay:
-- `en` (English), `uk` (Українська), `zh` (繁體中文 / Traditional Chinese), `zh-Hans` (简体中文 / Simplified Chinese), `de` (Deutsch), and `tr` (Türkçe).
-
-Since `v1.8.8` and completed with 100% key parity (`469` keys) in `v1.8.9` (forward-ported from `PR #36`), both `Dictionary.resolveSupportedLocaleCode` (Dart) and `MeshOverlayActivity.resolveOverlayLanguage` (Kotlin) perform **script- and region-aware locale detection**:
-- Tags containing `Hans`, `CN`, `SG`, or `MY` resolve automatically to **`zh-Hans`**.
-- Tags containing `Hant`, `TW`, `HK`, `MO` (or generic `zh`) resolve to **`zh`**.
-
-PAIOS also runs a mojibake self-healing check (`Dictionary.hasMojibake` / `repairMojibake`) so corrupted cache or remote entries can never overwrite clean bundled translations. See [Localization & Prompts](Localization-and-Prompts).
-
-### 17. How do custom `.md` system prompts and SAF folder sync work?
-Open **Settings -> Prompts** to browse, clone, edit, import, or export `[USER INSTRUCTIONS]` personas in Markdown:
-- **Slim default prompt**: `system_default.md` is intentionally kept to **2 sentences** and refreshed from bundled assets on startup, freeing token headroom while delegating PAIOS self-knowledge to `query_aicore_documentation`.
-- **Android SAF UTF-8 Sync**: Link any folder via **Storage Access Framework** (`pickPromptsFolder`) to immediately import `.md` files and export custom personas (`FileAccessService.exportMd` uses explicit `utf8.encode` and preserves Unicode letters/digits in filenames via `nameToFilename`).
-
----
-
-## Nightly Builds, Legacy Versions & Support
-
-### 18. How do I join PAIOS Nightly / Beta releases?
-1. **Join the Tester Google Group** (required for Play Store Nightly access): [PAIOS Nightlies Google Group](https://groups.google.com/g/paios-nightlies).
-2. **Opt in to Google Play Testing**: Open [Google Play Testing (`page.puzzak.paios`)](https://play.google.com/apps/testing/page.puzzak.paios) using the same Google account.
-3. **Or sideload from GitHub**: Signed APKs and nightly prereleases are published on [Puzzaks/PAIOS Releases](https://github.com/Puzzaks/PAIOS/releases).
-
-### 19. Why do older versions (below `1.1.2`) fail to work or update?
-Versions earlier than `1.1.2` used the legacy `page.puzzak.geminilocal` package ID and older AICore bindings. PAIOS now uses `page.puzzak.paios` (and automatically sanitizes legacy `geminilocal` links in cached resources). Install the current release from [Google Play](https://play.google.com/store/apps/details?id=page.puzzak.paios) or [GitHub Releases](https://github.com/Puzzaks/PAIOS/releases/latest).
-
-### 20. Where can I check device compatibility or report a bug?
-- **Device Compatibility Thread**: Check or share hardware reports in [Issue #15 — Compatibility thread](https://github.com/Puzzaks/PAIOS/issues/15) and [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors).
-- **Bug Reports & Feature Requests**: Follow the [Support Guide](https://github.com/Puzzaks/PAIOS/blob/master/.github/SUPPORT.md) or open an issue on [Puzzaks/PAIOS Issues](https://github.com/Puzzaks/PAIOS/issues) with your **device model**, **Android version**, **PAIOS version**, and **bootloader / AICore status**.
-
----
-
-**Related Pages:** [Home](Home) · [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions)
+**Related Pages:** [Home](Home) · [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine) · [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff)

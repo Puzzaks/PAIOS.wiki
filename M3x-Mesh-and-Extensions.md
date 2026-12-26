@@ -63,4 +63,4 @@ All online modules are **disabled by default** for strict offline privacy and re
 
 ---
 
-**Related Pages:** [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff) · [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)
+**Related Pages:** [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine) · [Remote MCP & Cloud Handoff](Remote-MCP-and-Cloud-Handoff) · [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Local AI Server & Eval Suite](Local-AI-Server-and-Eval-Suite) · [Offline Tooling & Built-in Documentation](Offline-Tooling-and-Documentation) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [Architecture & Model Variants](Architecture-and-Model-Variants)

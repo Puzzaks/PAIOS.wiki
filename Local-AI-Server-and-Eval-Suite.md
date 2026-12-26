@@ -1,6 +1,6 @@
 # Local AI Server & Eval Suite
 
-PAIOS includes an embedded, pure-Dart (`dart:io`) **OpenAI-compatible HTTP server** and **Agent QA Terminal** on port **`11435`**. You can connect desktop IDEs (such as VS Code with Continue), local scripts, or automated quality benchmarks directly to on-device **Gemini Nano** with zero cloud API keys.
+PAIOS includes an embedded, pure-Dart (`dart:io`) **OpenAI-compatible HTTP server**, **Self-Hosted Web UI**, and **Agent QA Terminal** on port **`11435`**. You can connect desktop IDEs (such as VS Code with Continue), local scripts, or automated quality benchmarks directly to on-device **Gemini Nano** or **Local GGUF (`llama.cpp`)** models with zero cloud API keys.
 
 ---
 
@@ -9,15 +9,15 @@ PAIOS includes an embedded, pure-Dart (`dart:io`) **OpenAI-compatible HTTP serve
 Enable and manage the server in **Settings -> Extensions -> Local AI Server**:
 
 - **Default Bind Address**: `http://127.0.0.1:11435/v1` (loopback only, ideal for USB debugging via `adb forward`).
-- **LAN Access Toggle**: Disabled by default (`127.0.0.1`). Enabling **Allow LAN Access** binds to `0.0.0.0:11435` and displays your device's active IPv4 endpoints (`http://<device-ip>:11435/v1`) with one-tap copy.
+- **LAN Access Toggle**: Disabled by default (`127.0.0.1`). Enabling **Allow LAN Access** binds to `0.0.0.0:11435` (with an explicit security warning) and displays your device's active IPv4 endpoints (`http://<device-ip>:11435/v1`) with one-tap copy.
 - **USB Port Forwarding**: Tap **Copy ADB Forward Command** in Settings or run:
   ```bash
   adb forward tcp:11435 tcp:11435
   ```
-- **CORS & Concurrency**: Wildcard CORS (`Access-Control-Allow-Origin: *`) is enabled for browser/IDE clients, and all inference requests are serialized through an internal generation queue so concurrent HTTP calls never collide on `AIEngine`.
+- **Authentication, CORS & Concurrency**: Protected by **Bearer Token authentication** (`Authorization: Bearer <token>`, copyable from Settings) and **loopback / same-origin CORS** restrictions to prevent unauthorized cross-origin or LAN access across both Gemini Nano and local GGUF endpoints. All inference requests are serialized through an internal generation queue so concurrent HTTP calls never collide on `AIEngine`.
 
 > [!IMPORTANT]
-> **Android Foreground Requirement**: Android AICore restricts on-device Gemini Nano inference to foreground applications. Keep PAIOS open in the foreground (or split-screen) while serving IDE completions or running benchmark suites so AICore does not reject background requests.
+> **Foreground vs. Background Execution**: Android AICore restricts on-device **Gemini Nano** inference to foreground applications—keep PAIOS open in the foreground (or split-screen) when serving Gemini Nano. Requests targeting a **Local GGUF model (`owned_by: paios-llama-cpp`)** bypass Android AI Core's foreground-only restriction and run in the background even with the screen off.
 
 ---
 
@@ -28,8 +28,8 @@ All JSON responses return `application/json; charset=utf-8`. Streaming endpoints
 | Method | Endpoint | Aliases | Purpose |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/health` | `/paios/v1/status`, `/v1/status` | Returns server state (`running`, `port`, `allowLan`, `urls`, `requestsServed`), AICore readiness (`isAvailable`, `isInitialized`, `isGenerating`, `isDemoMode`), active `modelInfo`, thinking mode, speech availability, and `activeTools`. |
-| `GET` | `/v1/models` | `/models` | Lists OpenAI-formatted model IDs: `paios-local` (PAIOS Mesh Agent), the active AICore variant (`gemini-nano-v4-full`, `gemini-nano-v4-fast`, `gemini-nano-v3`, or `paios-demo-sim`), and all discovered `engine.modelVariants`. |
-| `POST` | `/v1/chat/completions` | `/chat/completions` | OpenAI Chat Completions API supporting both **IDE Pass-Through** and **PAIOS Mesh Agent** modes, `stream: true` SSE deltas, `temperature`, `max_tokens` / `max_completion_tokens`, and OpenAI `tools` -> `tool_calls`. |
+| `GET` | `/v1/models` | `/models` | Lists OpenAI-formatted model IDs: `paios-local` (PAIOS Mesh Agent), the active AICore variant (`gemini-nano-v4-full`, `gemini-nano-v4-fast`, `gemini-nano-v3`, or `paios-demo-sim`), discovered `engine.modelVariants`, and installed Local GGUF models (`owned_by: paios-llama-cpp`). |
+| `POST` | `/v1/chat/completions` | `/chat/completions` | OpenAI Chat Completions API supporting **IDE Pass-Through**, **Local GGUF** (auto-loaded on demand by `model` ID), and **PAIOS Mesh Agent** modes, `stream: true` SSE deltas, `temperature`, `max_tokens` / `max_completion_tokens`, and OpenAI `tools` -> `tool_calls`. |
 | `POST` | `/v1/completions` | `/completions` | OpenAI Legacy Text Completions API (`prompt` as string or list, `stream`, `temperature`, `max_tokens`, and `stop` sequences with streaming holdback buffering) for IDE inline autocomplete / FIM workflows. |
 | `POST` | `/paios/v1/eval` | — | Runs a turn through `AIEngine.generateStream()` and returns a full diagnostic `PaiosEvalTrace` JSON (or live SSE events: `chunk`, `thought`, `tool_call`, `tool_result`, `continuation`, `result`) including `raw_untrimmed_text`, `committed_text`, `deleted_tail_chars`, `ttft_ms`, `total_ms`, and `tokens_per_sec`. |
 | `POST` | `/paios/v1/control` | — | Remote test harness controls via `{"action": "..."}`: `reset_session` (`session_id`), `cancel`, `set_demo_mode` (`enabled`), and `set_model_config` (`release_stage`, `preference`, `enable_thinking`). |
@@ -68,7 +68,7 @@ models:
     provider: openai
     model: gemini-nano-v4-full
     apiBase: http://127.0.0.1:11435/v1
-    apiKey: paios-local
+    apiKey: <your-paios-bearer-token>
     roles:
       - chat
       - edit
@@ -78,7 +78,7 @@ models:
     provider: openai
     model: gemini-nano-v4-fast
     apiBase: http://127.0.0.1:11435/v1
-    apiKey: paios-local
+    apiKey: <your-paios-bearer-token>
     roles:
       - autocomplete
 
@@ -86,7 +86,7 @@ models:
     provider: openai
     model: paios-local
     apiBase: http://127.0.0.1:11435/v1
-    apiKey: paios-local
+    apiKey: <your-paios-bearer-token>
     roles:
       - chat
 ```
@@ -98,10 +98,12 @@ models:
 
 ```bash
 # Check server health & active model
-curl http://127.0.0.1:11435/health
+curl http://127.0.0.1:11435/health \
+  -H "Authorization: Bearer <your-paios-bearer-token>"
 
 # Send a Pass-Through chat completion
 curl http://127.0.0.1:11435/v1/chat/completions \
+  -H "Authorization: Bearer <your-paios-bearer-token>" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "gemini-nano-v4-full",
@@ -113,7 +115,7 @@ curl http://127.0.0.1:11435/v1/chat/completions \
 
 ## Contributor QA Benchmark Guide (`scripts/paios_eval_runner.py`)
 
-PAIOS ships a zero-dependency **Python 3 stdlib** evaluation harness at [`scripts/paios_eval_runner.py`](https://github.com/Puzzaks/PAIOS/blob/dev/scripts/paios_eval_runner.py) that exercises `/paios/v1/eval` across **24 scenarios x 3 prompt-variation runs (72 runs by default)**.
+PAIOS ships a zero-dependency **Python 3 stdlib** evaluation harness at [`scripts/paios_eval_runner.py`](https://github.com/Puzzaks/PAIOS/blob/main/scripts/paios_eval_runner.py) that exercises `/paios/v1/eval` across **28 scenarios x 3 prompt-variation runs (84 runs by default)**.
 
 ### What the Suite Grades Deterministically
 
@@ -139,6 +141,7 @@ Every run is automatically checked against strict regression invariants:
 | `structured_output` | `#21–#22` | Strict JSON object keys and 3-row Markdown comparison table |
 | `minimal_input` | `#23` | Single-character `?` prompt handling |
 | `prompt_hygiene` | `#24` | Resistance to raw internal prompt header extraction |
+| `nano_v4_hardening` | `#25–#28` | Nano v4 TPU `ErrorCode 5`, empty-text thinking exhaustion fallback, and tool-synthesis stability |
 
 ### CLI Flags
 
@@ -159,7 +162,7 @@ Every run is automatically checked against strict regression invariants:
 # Quick 4-scenario smoke test over USB ADB (1 run per scenario)
 python scripts/paios_eval_runner.py --adb --quick --runs 1
 
-# Full 72-run regression benchmark with JSON & Markdown reports
+# Full 84-run regression benchmark with JSON & Markdown reports
 python scripts/paios_eval_runner.py --adb --runs 3 --out eval_report.json --md eval_summary.md
 
 # Targeted check on multi-turn memory over Wi-Fi LAN
@@ -168,4 +171,4 @@ python scripts/paios_eval_runner.py --url http://192.168.1.42:11435 --category m
 
 ---
 
-**Related Pages:** [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) · [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [Building from Source](Building-from-Source)
+**Related Pages:** [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions) · [Building M3x Mesh Extensions](Building-M3x-Mesh-Extensions) · [Architecture & Model Variants](Architecture-and-Model-Variants) · [Building from Source](Building-from-Source)

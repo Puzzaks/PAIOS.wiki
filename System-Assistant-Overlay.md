@@ -20,7 +20,7 @@ The assistant pipeline is implemented natively in Kotlin for immediate startup:
 `MeshOverlayActivity` operates in two distinct modes depending on how it is invoked:
 
 ### Mode A — Headless / One-Shot RPC Mode
-- Triggered when an external M3x Mesh client calls `query_local_ai` via `M3xMeshContentProvider.headlessHandler`.
+- Triggered when an external M3x Mesh client calls `query_local_ai` via `M3xMeshContentProvider.headlessHandler` (with caller signing-certificate verification for privileged cross-app requests).
 - Appears momentarily as a translucent, non-focusable bottom status pill to satisfy Android AICore's foreground window requirement (`BACKGROUND_USE_BLOCKED` prevention).
 - Executes on-device Gemini Nano text or vision inference, returns the JSON-RPC payload to the calling app via `MeshOverlayActivity.pendingCallback`, and finishes automatically.
 
@@ -54,7 +54,7 @@ Since `v1.8.5` (hardened through `v1.8.7`), PAIOS uses **lazy on-demand screen i
 
 - **Gallery & Camera (`Take Photo`)**: Attach photos from Gallery or launch the system camera (`ACTION_IMAGE_CAPTURE`) via Android `FileProvider` (`${applicationId}.fileprovider`) without requesting the runtime `CAMERA` permission.
 - **Vision Isolation**: Attaching a camera photo or gallery image clears any passive background screenshot and prior visual turn memory so **100%** of Gemini Nano's vision resolution budget is dedicated to your photo.
-- **EXIF & Downsampling**: Images undergo automatic EXIF orientation correction, optional `768px` fast NPU downsampling, native multi-image `ImagePart` encoding (under ML Kit `1.0.0-beta5`), and explicit `.recycle()` cleanup after encoding/inference.
+- **EXIF & Downsampling**: Images undergo automatic EXIF orientation correction, optional `768px` fast NPU downsampling, native multi-image `ImagePart` encoding (under ML Kit `genai-prompt:1.0.0` GA), and explicit `.recycle()` cleanup after encoding/inference.
 - **Post-Turn Visual Memory**: After the first vision reply, PAIOS summarizes the image in the background so follow-up text turns retain visual context without re-sending raw bitmaps on every turn.
 
 ---

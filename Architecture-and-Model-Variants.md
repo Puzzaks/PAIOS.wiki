@@ -1,6 +1,6 @@
 # Architecture & Model Variants
 
-PAIOS (`page.puzzak.paios`) pairs a **Flutter / Dart** main application (`AIEngine`) with a **pure-Kotlin native Android Digital Assistant** (`MeshOverlayActivity`) so both full-screen multi-chat sessions and instant system-level assistant overlays share the same on-device Gemini Nano engine and user state.
+PAIOS (`page.puzzak.paios`) pairs a **Flutter / Dart** main application (`AIEngine`) with a **pure-Kotlin native Android Digital Assistant** (`MeshOverlayActivity`) and an optional native **`llama.cpp` Local GGUF Engine** (`libpaios_llama.so`), supporting both Google AI Core (**Gemini Nano**) and local `.gguf` models on **Android 13+ (`minSdk 33`)**.
 
 ---
 
@@ -36,9 +36,9 @@ PAIOS enumerates all 4 `(releaseStage, preference)` combinations natively via `P
 
 ---
 
-## ML Kit GenAI `1.0.0-beta5` Integration
+## ML Kit GenAI `1.0.0` GA Integration
 
-Upgraded in `v1.8.9` (`com.google.mlkit:genai-prompt:1.0.0-beta5`), PAIOS leverages the latest native Prompt API capabilities:
+Powered by **`com.google.mlkit:genai-prompt:1.0.0`** (GA), PAIOS leverages the native Prompt API capabilities:
 
 - **`model.warmup()`**: Pre-loads NPU/TPU weights when idle (`triggerWarmupIfIdle` and interactive overlay startup) to cut first-token latency.
 - **`PromptPrefix` Caching**: Attaches `PromptPrefix(cacheSystemInstruction = true, cacheTools = true)` when caching is supported, reusing KV-cache state across turns.
@@ -47,7 +47,16 @@ Upgraded in `v1.8.9` (`com.google.mlkit:genai-prompt:1.0.0-beta5`), PAIOS levera
 - **Sampling Controls**: Supports `topK` and `seed` alongside `temperature` and `maxOutputTokens`.
 - **Non-Deprecated Feature Discovery**: Uses `model.getAvailableFeatures()` instead of deprecated capability probes.
 - **Streaming `FunctionCall` Capture**: Captures native `FunctionCall` objects (`onNewFunctionCall` / `candidate.functionCalls`) alongside `<ctrl42>` fallback parsing.
-- **ML Kit `beta5` `zzaxl.zzr` `getBaseModelName()` Quirk**: Inside `genai-prompt:1.0.0-beta5`, `zzaxl.zzr` maps `PREF_FULL` feature IDs `{645, 646, 651, 653}` inside `getBaseModelName()` to `"nano-v4-fast"` / `"gemini-nano-v4-fast"`. PAIOS separates `internalModelName` from display labels so variant badges and selectors remain accurate even when `getBaseModelName()` reports `nano-v4-fast` for `PREF_FULL`.
+- **`getBaseModelName()` Variant Labeling**: PAIOS separates `internalModelName` from display labels so variant badges and selectors remain accurate across `PREF_FULL` and `PREF_FAST` configurations.
+
+---
+
+## Optional Local GGUF Backend (`libpaios_llama.so`)
+
+Alongside Google AI Core (`Gemini Nano`), PAIOS includes a 1-tap switchable **`llama.cpp`** native engine (`libpaios_llama.so`) for any **ARM64 Android 13+ (`minSdk 33`)** device:
+- **Compute Backends**: ARM64 `+dotprod +i8mm` SIMD CPU (default), opt-in **Vulkan GPU (`GGML_VULKAN`)** with `25%–100%` layer offload + `n_batch = 128` SurfaceFlinger yield guard, and experimental **Tensor G6 NPU (`GGML_G6NPU`)** on Pixel 11.
+- **Tuning & Models**: Supports **Qwen**, **Gemma**, **Llama**, **LFM2.5 MoE**, and **RWKV-6 / RWKV-7**, with **`2K–65K`** context windows, **`F16` / `Q8_0` / `Q4_0`** KV cache quantization, and configurable CPU threads.
+- See **[Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine)** for full details.
 
 ---
 
@@ -71,4 +80,4 @@ Because Gemini Nano enforces tight hardware limits (such as a `4,096`-token wind
 
 ---
 
-**Related Pages:** [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions)
+**Related Pages:** [Local GGUF & Vulkan Engine](Local-GGUF-and-Vulkan-Engine) · [Supported Devices & AICore Error Taxonomy](Supported-Devices-and-AICore-Errors) · [System Assistant Overlay & Screen Inspection](System-Assistant-Overlay) · [M3x Mesh Ecosystem & Extensions](M3x-Mesh-and-Extensions)
